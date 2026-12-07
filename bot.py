@@ -1,4 +1,5 @@
 import os
+from html import escape
 from telegram import Update, ReplyKeyboardMarkup, InlineKeyboardMarkup, InlineKeyboardButton
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, CallbackQueryHandler, ContextTypes, filters
 
@@ -180,6 +181,7 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await query.answer()
     user_id = query.from_user.id
     data = query.data
+    users.setdefault(user_id, {})
 
     # LANGUAGE
     if data.startswith("lang_"):
@@ -230,13 +232,13 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await query.edit_message_text("📋 Topilgan ishlar:")
             for job in found:
                 text = (
-                    f"💼 *{job['title']}*\n"
-                    f"📂 {job['category']}\n"
-                    f"📝 {job['desc']}\n"
-                    f"💰 {job['salary']}\n"
-                    f"📞 {job['contact']}"
+                    f"💼 <b>{escape(job['title'])}</b>\n"
+                    f"📂 {escape(job['category'])}\n"
+                    f"📝 {escape(job['desc'])}\n"
+                    f"💰 {escape(job['salary'])}\n"
+                    f"📞 {escape(job['contact'])}"
                 )
-                await context.bot.send_message(user_id, text, parse_mode="Markdown")
+                await context.bot.send_message(user_id, text, parse_mode="HTML")
         users[user_id]["step"] = "done"
 
     # CATEGORY (find worker)
@@ -249,17 +251,18 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await query.edit_message_text("👥 Topilgan ishchilar:")
             for w in found:
                 text = (
-                    f"👤 *{w['name']}*\n"
-                    f"📂 {w['category']}\n"
-                    f"⏳ {w['experience']}\n"
-                    f"📄 CV: {w['cv']}\n"
-                    f"📞 {w['contact']}"
+                    f"👤 <b>{escape(w['name'])}</b>\n"
+                    f"📂 {escape(w['category'])}\n"
+                    f"⏳ {escape(w['experience'])}\n"
+                    f"📄 CV: {escape(w['cv'])}\n"
+                    f"📞 {escape(w['contact'])}"
                 )
-                await context.bot.send_message(user_id, text, parse_mode="Markdown")
+                await context.bot.send_message(user_id, text, parse_mode="HTML")
         users[user_id]["step"] = "done"
 
 async def message_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
+    users.setdefault(user_id, {})
     text = update.message.text
     step = users.get(user_id, {}).get("step", "")
     lang = get_lang(user_id)
