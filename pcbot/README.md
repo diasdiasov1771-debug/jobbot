@@ -17,32 +17,22 @@ Faqat sizning Telegram ID'ingiz qabul qilinadi — boshqalar uchun bot hech nars
 | 🔄 `/restart`, ⛔ `/shutdown` | Qayta yoqish / o'chirish (30–60 soniya kechikish bilan) |
 | ❌ `/cancel` | O'chirishni bekor qilish |
 
-## Sozlash (Windows)
+## Sozlash (Windows) — eng oson yo'l
 
-1. **Python** o'rnating: https://www.python.org/downloads/ — o'rnatishda **"Add Python to PATH"** belgisini qo'ying.
-2. **Yangi bot oching:** Telegram'da @BotFather → `/newbot` → token oling.
-   (Job bot tokenini ishlatmang — alohida bot bo'lsin.)
-3. **ID'ingizni bilib oling:** Telegram'da @userinfobot ga yozing — u raqamli ID beradi.
-4. Bu `pcbot` papkasini kompyuterga yuklab oling va unda `cmd` oching:
-   ```
-   pip install -r requirements.txt
-   setx PC_BOT_TOKEN "BotFather_bergan_token"
-   setx PC_BOT_OWNER_ID "123456789"
-   ```
-   `setx` dan keyin `cmd` oynasini yopib, yangisini oching.
-5. Ishga tushiring:
-   ```
-   python pc_bot.py
-   ```
-6. Telefonda botga `/start` yozing — tugmalar chiqadi.
+1. **Python** o'rnating: https://www.python.org/downloads/ — **"Add Python to PATH"** belgisini qo'ying.
+2. Telegram'da @BotFather → `/newbot` → token oling. Telefonda shu botga `/start` yozing.
+3. ID'ingizni @userinfobot dan oling.
+4. `pcbot` papkasini kompyuterga yuklab oling va **`install.bat` ni ikki marta bosing**.
+   U token va ID'ni so'raydi, tekshiradi, kompyuter yonganda avtomatik ishga tushadigan qiladi
+   va botni darhol fonda yoqadi. Telefonga `🟢 ... yoqildi` xabari keladi.
 
-### Kompyuter yoqilganda avtomatik ishga tushishi
-`Win + R` → `shell:startup` → shu papkada `pcbot.bat` yarating:
-```
-@echo off
-pythonw "C:\yo'l\pcbot\pc_bot.py"
-```
-`pythonw` qora oynasiz, fonda ishlatadi.
+Token/ID `config.json` ga saqlanadi (GitHub'ga yuklamang). Muammo bo'lsa — `pcbot.log` faylini oching.
+
+Bot o'zi:
+- internet yo'q bo'lsa (kompyuter endi yonganda) to'xtamay qayta urinadi;
+- xato bo'lsa 15 soniyadan keyin qayta ishga tushadi;
+- eski nusxa ishlab qolgan bo'lsa uni to'xtatadi (`Conflict` xatosi bo'lmaydi);
+- buyruq xato bersa Telegramga `⚠️ Xato` deb yozadi.
 
 ## Linux / macOS
 ```

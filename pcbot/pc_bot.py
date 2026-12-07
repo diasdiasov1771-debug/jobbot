@@ -6,11 +6,28 @@ Sozlash: pcbot/README.md
 """
 import asyncio
 import io
+import json
+import logging
 import os
 import platform
 import subprocess
 import sys
+import time
 from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CONFIG_FILE = HERE / "config.json"
+LOG_FILE = HERE / "pcbot.log"
+PID_FILE = HERE / "pcbot.pid"
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+    handlers=[logging.FileHandler(LOG_FILE, encoding="utf-8")]
+    + ([logging.StreamHandler()] if sys.stdout else []),
+)
+logging.getLogger("httpx").setLevel(logging.WARNING)
+log = logging.getLogger("pcbot")
 
 import mss
 import mss.tools
@@ -20,10 +37,83 @@ from telegram.ext import (
     ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters,
 )
 
-TOKEN = os.environ.get("PC_BOT_TOKEN")
-OWNER_ID = os.environ.get("PC_BOT_OWNER_ID")
-if not TOKEN or not OWNER_ID:
-    sys.exit("PC_BOT_TOKEN va PC_BOT_OWNER_ID muhit o'zgaruvchilarini o'rnating (README.md ga qarang).")
+def load_config():
+    cfg = {}
+    if CONFIG_FILE.exists():
+        try:
+            cfg = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+        except Exception as e:
+            log.error("config.json o'qilmadi: %r", e)
+    token = (os.environ.get("PC_BOT_TOKEN") or cfg.get("token") or "").strip()
+    owner = str(os.environ.get("PC_BOT_OWNER_ID") or cfg.get("owner_id") or "").strip()
+    return token, owner
+
+
+def setup():
+    """install.bat chaqiradi: token va ID so'raydi, tekshiradi, config.json ga yozadi."""
+    import urllib.request
+    import urllib.parse
+
+    def api(token, method, **params):
+        url = f"https://api.telegram.org/bot{token}/{method}"
+        data = urllib.parse.urlencode(params).encode() if params else None
+        with urllib.request.urlopen(url, data=data, timeout=20) as r:
+            return json.loads(r.read())
+
+    token, owner = load_config()
+    while True:
+        if not token:
+            token = input("BotFather bergan token: ").strip()
+        try:
+            me = api(token, "getMe")["result"]
+            print(f"OK: bot @{me['username']}")
+            break
+        except Exception as e:
+            print(f"Token ishlamadi ({e}). Qaytadan kiriting.")
+            token = ""
+    while True:
+        if not owner.isdigit():
+            owner = input("Telegram ID (@userinfobot beradi, faqat raqam): ").strip()
+            continue
+        try:
+            api(token, "sendMessage", chat_id=owner, text="✅ PC bot sozlandi.")
+            print("OK: Telegramga test xabar yuborildi.")
+            break
+        except Exception as e:
+            print(f"Bu ID ga xabar yuborib bo'lmadi ({e}).")
+            print("Avval telefonda botga /start yozing, keyin ID ni qayta kiriting.")
+            owner = ""
+    CONFIG_FILE.write_text(json.dumps({"token": token, "owner_id": owner}), encoding="utf-8")
+    print(f"Saqlandi: {CONFIG_FILE}")
+    if platform.system() != "Windows":
+        print("Ishga tushirish: python3 pc_bot.py")
+        return
+    pyw = Path(sys.executable).with_name("pythonw.exe")
+    if not pyw.exists():
+        pyw = Path(sys.executable)
+    script = Path(__file__).resolve()
+    startup = Path(os.environ["APPDATA"]) / "Microsoft/Windows/Start Menu/Programs/Startup"
+    startup.mkdir(parents=True, exist_ok=True)
+    (startup / "pcbot.bat").write_text(
+        f'@echo off\r\nstart "" "{pyw}" "{script}"\r\n', encoding="utf-8"
+    )
+    print(f"OK: kompyuter yonganda avtomatik ishga tushadi ({startup / 'pcbot.bat'})")
+    subprocess.Popen(
+        [str(pyw), str(script)], cwd=str(HERE),
+        creationflags=0x00000008 | 0x00000200,  # DETACHED_PROCESS | NEW_PROCESS_GROUP
+        close_fds=True,
+    )
+    print("OK: bot fonda ishga tushdi. Telefonga '🟢 ... yoqildi' xabari keladi.")
+
+
+if "--setup" in sys.argv:
+    setup()
+    sys.exit(0)
+
+TOKEN, OWNER_ID = load_config()
+if not TOKEN or not OWNER_ID.isdigit():
+    log.error("Token yoki ID yo'q. install.bat ni ishga tushiring.")
+    sys.exit(1)
 OWNER_ID = int(OWNER_ID)
 
 OS = platform.system()  # "Windows", "Linux", "Darwin"
@@ -235,7 +325,7 @@ async def button_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def on_error(update: object, context: ContextTypes.DEFAULT_TYPE):
     """Xatoni jim yutib yubormasdan, egasiga yuboradi."""
-    print(f"Xato: {context.error!r}")
+    log.error("Xato: %r", context.error)
     if isinstance(update, Update) and update.effective_chat:
         try:
             await context.bot.send_message(
@@ -251,10 +341,24 @@ async def on_startup(app):
             OWNER_ID, f"🟢 {platform.node()} yoqildi, PC bot ishlayapti.", reply_markup=KEYBOARD
         )
     except Exception as e:
-        print(f"Egaga xabar yuborib bo'lmadi: {e!r}")
+        log.error("Egaga xabar yuborib bo'lmadi: %r", e)
 
 
-def main():
+def kill_old_copy():
+    """Eski nusxa ishlab qolgan bo'lsa (Conflict xatosi), uni to'xtatadi."""
+    try:
+        old = int(PID_FILE.read_text())
+        if old != os.getpid() and psutil.pid_exists(old):
+            p = psutil.Process(old)
+            if "pc_bot" in " ".join(p.cmdline()):
+                p.kill()
+                log.info("Eski nusxa to'xtatildi (PID %s)", old)
+    except Exception:
+        pass
+    PID_FILE.write_text(str(os.getpid()))
+
+
+def build_app():
     app = ApplicationBuilder().token(TOKEN).post_init(on_startup).build()
     app.add_error_handler(on_error)
     app.add_handler(CommandHandler("start", start))
@@ -274,8 +378,27 @@ def main():
         app.add_handler(CommandHandler(name, power_handler(action, msg)))
     app.add_handler(MessageHandler(filters.Document.ALL, receive_file))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, button_text))
-    print(f"PC bot ishga tushdi ({platform.node()}, {OS}). To'xtatish: Ctrl+C")
-    app.run_polling()
+    return app
+
+
+def main():
+    kill_old_copy()
+    while True:
+        log.info("PC bot ishga tushdi (%s, %s). To'xtatish: Ctrl+C", platform.node(), OS)
+        try:
+            # internet hali yo'q bo'lsa ham to'xtamasdan qayta urinadi
+            build_app().run_polling(bootstrap_retries=-1, close_loop=False)
+            break  # Ctrl+C bilan to'xtatildi
+        except KeyboardInterrupt:
+            break
+        except Exception as e:
+            from telegram.error import InvalidToken
+            log.exception("Bot to'xtab qoldi: %r", e)
+            if isinstance(e, InvalidToken):
+                log.error("Token noto'g'ri. install.bat ni qayta ishga tushiring.")
+                break
+        time.sleep(15)
+        asyncio.set_event_loop(asyncio.new_event_loop())
 
 
 if __name__ == "__main__":

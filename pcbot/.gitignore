@@ -1,0 +1,4 @@
+config.json
+pcbot.log
+pcbot.pid
+__pycache__/
