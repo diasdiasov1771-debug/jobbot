@@ -233,8 +233,30 @@ async def button_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await handler(update, context)
 
 
+async def on_error(update: object, context: ContextTypes.DEFAULT_TYPE):
+    """Xatoni jim yutib yubormasdan, egasiga yuboradi."""
+    print(f"Xato: {context.error!r}")
+    if isinstance(update, Update) and update.effective_chat:
+        try:
+            await context.bot.send_message(
+                update.effective_chat.id, f"⚠️ Xato: {type(context.error).__name__}: {context.error}"
+            )
+        except Exception:
+            pass
+
+
+async def on_startup(app):
+    try:
+        await app.bot.send_message(
+            OWNER_ID, f"🟢 {platform.node()} yoqildi, PC bot ishlayapti.", reply_markup=KEYBOARD
+        )
+    except Exception as e:
+        print(f"Egaga xabar yuborib bo'lmadi: {e!r}")
+
+
 def main():
-    app = ApplicationBuilder().token(TOKEN).build()
+    app = ApplicationBuilder().token(TOKEN).post_init(on_startup).build()
+    app.add_error_handler(on_error)
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("screenshot", screenshot))
     app.add_handler(CommandHandler("status", status))
