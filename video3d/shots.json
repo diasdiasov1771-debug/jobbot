@@ -1,0 +1,6 @@
+{"s1":{"time":"night","pose":"toss","clock":"03:00","cam":"mid","sub":"Charchab turasizmi?"},
+ "s2":{"time":"morning","pose":"sit","clock":"07:00","cam":"mid","sub":"Sababi — <em>yostiqda</em>"},
+ "s3":{"xray":"1","sub":"G'ujum bo'lib qoladi"},
+ "s4":{"time":"day","season":"winter","pose":"sleep","arrows":"cold","clock":"02:00","cam":"wide","sub":"Qishda sovuq o'tadi"},
+ "s5":{"time":"night","pose":"sleep","stack":"1","cross":"1","clock":"01:00","cam":"mid","sub":"Bu — yechim emas"},
+ "s9":{"time":"morning","season":"winter","pose":"sleep","arrows":"warm","clock":"07:00","cam":"wide","sub":"Ertalab — <em>tetik</em>"}}
