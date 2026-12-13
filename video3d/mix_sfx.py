@@ -11,8 +11,8 @@ ev+=[('scan',st[2]+.3,.5),('error',st[4]+2.2,.55),('zipper',st[5]+1.6,.7),('scal
 for i in (5,6,7,9):ev.append(('pop',st[i]+.4,.35))
 cmd=['ffmpeg','-y','-v','error','-i',V,'-i','../voice/toliq_Asilbek.mp3']
 for n,_,_ in ev:cmd+=['-i',f'../sfx/{n}.mp3']
-f=['[1:a]loudnorm=I=-16:TP=-2[vo]']
-for k,(n,t,v) in enumerate(ev):f.append(f'[{k+2}:a]adelay={int(t*1000)}:all=1,volume={v}[e{k}]')
-f.append('[vo]'+''.join(f'[e{k}]' for k in range(len(ev)))+f'amix=inputs={len(ev)+1}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5[a]')
+f=['[1:a]aresample=44100,apad=whole_dur=50.28,loudnorm=I=-16:TP=-2,aresample=44100[vo]']
+for k,(n,t,v) in enumerate(ev):f.append(f'[{k+2}:a]aresample=44100,adelay={int(t*1000)}:all=1,volume={v}[e{k}]')
+f.append('[vo]'+''.join(f'[e{k}]' for k in range(len(ev)))+f'amix=inputs={len(ev)+1}:normalize=0:duration=longest,atrim=0:50.28,loudnorm=I=-14:TP=-1.5,aresample=44100[a]')
 cmd+=['-filter_complex',';'.join(f),'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',OUT]
 subprocess.run(cmd,check=True);print(OUT,len(ev),'effects')
