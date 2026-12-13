@@ -2,7 +2,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
 const types={'.html':'text/html','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png'};
 const srv=http.createServer((q,s)=>{const f=path.join(__dirname,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);return s.end()}s.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});s.end(d)})}).listen(8766);
 const FPS=+process.env.FPS||30;const only=process.env.ONLY;const out=process.env.OUT||'seq';
-const timing=JSON.parse(fs.readFileSync(path.join(__dirname,'../voice/timing.json')));
+const timing=JSON.parse(fs.readFileSync(path.join(__dirname,'../voice/'+(process.env.TIMING||'timing.json'))));
 const SEG=JSON.parse(fs.readFileSync(path.join(__dirname,'segments.json')));
 (async()=>{fs.mkdirSync(out,{recursive:true});
  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});

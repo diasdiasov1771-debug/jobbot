@@ -3,3 +3,5 @@ seq/
 test/
 render.log
 *.mp4.tmp
+seq_asilbek/
+render_asilbek.log
