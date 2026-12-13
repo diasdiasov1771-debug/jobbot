@@ -1,0 +1,65 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#141210;font-family:Inter,sans-serif;color:#eee;padding:28px}
+h1{font-weight:800;color:#d4af6a;margin:0 0 4px;font-size:30px}.sub{color:#aaa;margin:0 0 22px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,300px);gap:26px 22px}
+.card{width:300px}.f{position:relative;width:300px;height:533px;border-radius:14px;overflow:hidden;background:#222}
+.f svg,.f img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plash{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:#0b0b0b;border:1.5px solid #d4af6a;border-radius:9px;padding:5px 12px;text-align:center;white-space:nowrap;z-index:5}
+.plash b{color:#f1d08c;font-size:14px}.plash i{display:block;font-style:normal;color:#d4af6a;font-size:8px;letter-spacing:1.5px}
+.subt{position:absolute;left:0;right:0;top:72%;text-align:center;font-weight:900;font-size:25px;color:#fff;text-shadow:0 0 6px #000,0 2px 0 #000,2px 0 0 #000,-2px 0 0 #000,0 -2px 0 #000;z-index:5}
+.tag{position:absolute;z-index:5;background:#d4af6a;color:#111;font-weight:800;font-size:13px;padding:6px 10px;border-radius:7px;box-shadow:0 3px 10px #0008}
+.n{position:absolute;bottom:10px;left:10px;background:#000a;color:#d4af6a;font-weight:800;font-size:12px;padding:3px 8px;border-radius:6px;z-index:5}
+.meta{margin-top:9px;font-size:12.5px;line-height:1.45;color:#ccc}.meta .t{color:#d4af6a;font-weight:800}
+.meta .vo{color:#fff;font-style:italic;margin-top:4px}
+.dim{position:absolute;inset:0;background:linear-gradient(#0000 40%,#000a);z-index:2}
+</style></head><body>
+<h1>Dantela Vita — «Nega ertalab charchab turasiz?»</h1>
+<p class="sub">Storibord · 9:16 · ~58 soniya · 11 sahna · so'zma-so'z subtitr · tepada doimiy qora-oltin plashka · real mahsulot kadrlari do'kondan olinadi</p>
+<div class="grid" id="g"></div>
+<script>
+const P='<div class="plash"><b>📞 +998 97 700 33 57</b><i>DANTELA VITA · BUTUN O\'ZBEKISTON</i></div>';
+// 2D cutaway room: night/day, window content, extra svg
+function room({sky='#1b2340',wall='#3a3048',win='night',extra='',floor='#5a3d2b'}){
+ const winC={night:'<rect x="40" y="150" width="70" height="80" fill="#0c1230"/><circle cx="90" cy="170" r="10" fill="#f4e6a8"/>',
+  snow:'<rect x="40" y="150" width="70" height="80" fill="#b9c8dc"/>'+[...Array(14)].map((_,i)=>`<circle cx="${45+(i*13)%62}" cy="${155+(i*17)%70}" r="2.5" fill="#fff"/>`).join(''),
+  sun:'<rect x="40" y="150" width="70" height="80" fill="#9fd3f0"/><circle cx="95" cy="165" r="11" fill="#ffd34d"/><rect x="40" y="205" width="70" height="25" fill="#6ab04c"/>',
+  morning:'<rect x="40" y="150" width="70" height="80" fill="#f6c98a"/><circle cx="60" cy="225" r="14" fill="#ffb347"/>'}[win];
+ return `<svg viewBox="0 0 300 533"><rect width="300" height="533" fill="${sky}"/>
+ <polygon points="20,140 150,60 280,140" fill="#5b3a29"/><polygon points="35,140 150,75 265,140" fill="#2b1d16"/>
+ <rect x="20" y="140" width="260" height="210" fill="${wall}"/>${winC}<rect x="38" y="148" width="74" height="84" fill="none" stroke="#c9a46a" stroke-width="4"/>
+ <rect x="20" y="350" width="260" height="16" fill="${floor}"/><rect x="20" y="366" width="260" height="167" fill="#4a2f22"/>
+ <rect x="20" y="366" width="260" height="167" fill="url(#soil)"/>
+ <defs><pattern id="soil" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.5" fill="#3a2419"/><circle cx="15" cy="13" r="1" fill="#5d3d2c"/></pattern></defs>
+ <!-- bed --><rect x="130" y="300" width="135" height="40" rx="6" fill="#d9d2c5"/><rect x="128" y="285" width="10" height="65" fill="#7a5236"/><rect x="258" y="300" width="9" height="50" fill="#7a5236"/>
+ ${extra}</svg>`;}
+const person=(x,y,rot=0,c='#3d6fb0')=>`<g transform="translate(${x},${y}) rotate(${rot})"><circle cx="0" cy="0" r="10" fill="#e8b98f"/><rect x="10" y="-7" width="48" height="16" rx="7" fill="${c}"/></g>`;
+const blanket=(c='#9aa6c9')=>`<rect x="160" y="290" width="104" height="26" rx="8" fill="${c}"/>`;
+const arrows=(col,dir,n=6)=>[...Array(n)].map((_,i)=>{const x=150+i*20,y=200+(i%2)*25;return dir=='down'?`<path d="M${x} ${y} l0 40 m-7 -10 l7 10 l7 -10" stroke="${col}" stroke-width="4" fill="none"/>`:`<path d="M${x} ${y+40} l0 -40 m-7 10 l7 -10 l7 10" stroke="${col}" stroke-width="4" fill="none"/>`}).join('');
+const clock=t=>`<rect x="185" y="160" width="70" height="34" rx="6" fill="#000"/><text x="220" y="185" fill="#ff4d4d" font-size="22" font-weight="800" text-anchor="middle" font-family="monospace">${t}</text>`;
+const S=[
+ {t:'0–5s',h:'XUK. Tun, uy kesimi. Odam yotoqda u yoqdan bu yoqqa ag\'dariladi, soat 03:00.',vo:'Kechasi yaxshi uxlolmay, ertalab charchab turasizmi?',sub:'Charchab turasizmi?',
+  f:room({extra:clock('03:00')+person(150,293,-25)+blanket()+'<text x="215" y="260" fill="#fff" font-size="22" font-weight="900">↻ ↺</text>'})},
+ {t:'5–9s',h:'Ertalab. Odam karavotda o\'tirib bo\'ynini ushlaydi, bo\'ynida qizil "og\'riq" halqasi.',vo:'Bo\'yningiz og\'riydimi? Sababi ko\'pincha — yostiqda.',sub:'Sababi — yostiqda',
+  f:room({sky:'#f2c48d',wall:'#6b5a52',win:'morning',extra:clock('07:00')+'<g transform="translate(175,250)"><circle r="11" fill="#e8b98f"/><rect x="-9" y="11" width="18" height="40" rx="7" fill="#3d6fb0"/><circle cx="0" cy="13" r="15" fill="none" stroke="#ff3b3b" stroke-width="4"/></g>'+blanket()})},
+ {t:'9–15s',h:'"Rentgen": yostiq ichi ko\'rinadi — to\'ldirgich g\'ujum-g\'ujum bo\'lib bir joyga yig\'ilgan. Bosh qiyshayib, umurtqa chizig\'i qizil.',vo:'Eski yostiq vaqt o\'tib g\'ujum bo\'lib qoladi — bo\'yningiz egilib uxlaydi.',sub:'G\'ujum bo\'lib qoladi',
+  f:`<svg viewBox="0 0 300 533"><rect width="300" height="533" fill="#0d1b2a"/><rect x="40" y="170" width="220" height="110" rx="45" fill="none" stroke="#6fd3ff" stroke-width="3" stroke-dasharray="6 5"/>
+  ${[[70,230],[85,215],[78,250],[95,240],[100,222],[215,235],[228,250],[220,215],[235,232]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#6fd3ff55" stroke="#6fd3ff"/>`).join('')}
+  <path d="M150 330 Q180 300 170 270 Q160 240 150 230" stroke="#ff3b3b" stroke-width="7" fill="none" stroke-linecap="round"/>${[0,1,2,3].map(i=>`<circle cx="${150+[0,15,20,10][i]}" cy="${330-i*28}" r="7" fill="#ff3b3b"/>`).join('')}
+  <text x="150" y="140" fill="#6fd3ff" font-size="15" font-weight="800" text-anchor="middle">YOSTIQ ICHI</text></svg>`},
+ {t:'15–21s',h:'Ko\'rpa: tashqarida qor — ko\'k "sovuq" strelkalar ko\'rpadan o\'tib ketadi. Keyin yozga almashadi — terlash tomchilari.',vo:'Yupqa sintetik ko\'rpa qishda sovuq o\'tkazadi, yozda esa terlatadi.',sub:'Qishda sovuq, yozda terlatadi',
+  f:room({sky:'#c8d6e8',wall:'#4a5068',win:'snow',extra:person(150,293)+blanket('#8890a8')+arrows('#4fb3ff','down')})},
+ {t:'21–25s',h:'Eski yechim: odam yostiqni urib shishiradi, ikkitasini ustma-ust qo\'yadi. Ekranda katta ❌.',vo:'Ko\'pchilik ikkita yostiqni ustma-ust qo\'yadi. Lekin bu — yechim emas.',sub:'Bu — yechim emas',
+  f:room({extra:'<rect x="135" y="268" width="55" height="20" rx="8" fill="#eee"/><rect x="138" y="250" width="52" height="20" rx="8" fill="#ddd"/>'+person(160,240,-10)+blanket()+'<text x="150" y="235" fill="#ff3b3b" font-size="120" font-weight="900" text-anchor="middle">✕</text>'})},
+ {t:'25–31s',h:'REAL KADR (do\'kon): pat yostiqlar qopda, qo\'l bitta yostiqni chiqarib ezadi — qaytib shakliga keladi. Strelka: jildi yechiladi.',vo:'Dantela Vita\'dagi pat yostiqlar — olinadigan jild bilan: yechasiz, yuvasiz.',sub:'Jildi yechiladi',img:'img/11733_0.jpg',tag:['Pat yostiq + olinadigan jild',18,330]},
+ {t:'31–36s',h:'REAL KADR: Micra to\'ldirgichli ko\'rpa, qo\'l ko\'tarib ko\'rsatadi — yengilligi. Yonida tarozi grafikasi: "og\'ir" vs "yengil".',vo:'Micra to\'ldirgichli ko\'rpa — yengil, lekin issiq.',sub:'Yengil, lekin issiq',img:'img/11806_0.jpg',tag:['Ko\'rpa · Micra · 200×230',18,330]},
+ {t:'36–41s',h:'REAL KADR: Spring Collection qutisi ochiladi, mato makroda, ko\'k "havo" strelkalari mato orqali o\'tadi.',vo:'Choyshab — yuz foiz paxta. Havo o\'tadi, badan nafas oladi.',sub:'100% paxta',img:'img/11846_0.jpg',tag:['Postelniy · 100% paxta',18,330]},
+ {t:'41–47s',h:'NATIJA: o\'sha uy kesimi, tashqarida qor, ko\'rpa ostida to\'q sariq "issiqlik" strelkalari ushlanadi. Odam tinch uxlaydi, soat 03:00 → 07:00.',vo:'Qishda — iliq, yozda — salqin. Ertalab esa — tetik.',sub:'Ertalab — tetik',
+  f:room({sky:'#c8d6e8',wall:'#5a4a3e',win:'snow',extra:clock('07:00')+person(150,293)+blanket('#e9dcc4')+arrows('#ff9a2e','up')+'<text x="150" y="285" fill="#fff" font-size="16" font-weight="800">z z z</text>'})},
+ {t:'47–53s',h:'ISHONCH: omborda taxlangan qutilar, yozuvlar "2021-yildan beri", "68 900 obunachi". Mashina xarita bo\'ylab: Toshkent → Samarqand → Farg\'ona.',vo:'Dantela Vita — 2021-yildan beri. Yunusobodda do\'kon, butun O\'zbekistonga yetkazish.',sub:'2021-yildan beri',img:'img/11769_0.jpg',tag:['📍 Yunusobod, Bog\'ishamol 185B',18,330]},
+ {t:'53–58s',h:'CTA: chiroyli tayyor karavot, tepadagi raqam kattalashib ekran o\'rtasiga tushadi.',vo:'Shunaqa uyqu kerak bo\'lsa — ekrandagi raqamga qo\'ng\'iroq qiling.',sub:'',img:'img/11435_0.jpg',cta:1},
+];
+document.getElementById('g').innerHTML=S.map((s,i)=>`<div class="card"><div class="f">${s.img?`<img class="bg" src="${s.img}"><div class="dim"></div>`:s.f}
+ ${s.cta?'':P}${s.sub?`<div class="subt">${s.sub}</div>`:''}${s.tag?`<div class="tag" style="left:${s.tag[1]}px;top:${s.tag[2]}px">${s.tag[0]}</div>`:''}
+ ${s.cta?`<div style="position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><div style="background:#0b0b0b;border:2px solid #d4af6a;border-radius:14px;padding:14px 18px;text-align:center"><div style="color:#f1d08c;font-weight:900;font-size:24px">📞 +998 97 700 33 57</div><div style="color:#d4af6a;font-size:11px;letter-spacing:2px;margin-top:4px">DANTELA VITA</div></div><div style="color:#fff;font-weight:900;font-size:19px;text-shadow:0 2px 6px #000;text-align:center">Ekrandagi raqamga<br>qo'ng'iroq qiling</div></div>`:''}
+ <div class="n">${i+1}</div></div><div class="meta"><span class="t">${i+1} · ${s.t}</span> — ${s.h}<div class="vo">🎙 «${s.vo}»</div></div></div>`).join('');
+</script></body></html>
