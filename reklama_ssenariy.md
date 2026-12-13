@@ -39,7 +39,7 @@ Instagram serverdan login qilinmagan holda ma'lumot bermadi, shuning uchun do'ko
 
 ## 2. Ssenariy A (asosiy): "Dazmol qilmaysiz" — Spring Collection, jatka 100%
 **Nega bu mahsulot:** eng ko'p ko'rilganlardan biri, o'zbek ishlab chiqarishi, narxi hammaga qulay (250 ming), jatkaning "sirini" ko'rsatish oson — namunadagi "ichidan ko'rsatish" sahnasiga mos.
-**Format:** 50–55 s, 9:16, so'zma-so'z subtitr, tepada doimiy plashka: `DANTELA VITA · 📞 raqam · 🚚 butun O'zbekiston` (qora fon, oltin harf).
+**Format:** 50–55 s, 9:16, so'zma-so'z subtitr, tepada doimiy plashka: `DANTELA VITA · 📞 +998 97 700 33 57 · 🚚 butun O'zbekiston` (qora fon, oltin harf).
 
 | # | Vaqt | Kadr | Ovoz (o'zbekcha) |
 |---|---|---|---|
@@ -48,8 +48,8 @@ Instagram serverdan login qilinmagan holda ma'lumot bermadi, shuning uchun do'ko
 | 3 | 13–18s | **Eski yechim yaramaydi.** Dazmol, bug', qayta g'ijim. Ekranda ❌. | "Dazmollaysiz — ertasiga yana o'sha ahvol." |
 | 4 | 18–32s | **Ichidan ko'rsatish (asosiy qism).** Jatka matosi makro kadrda: tabiiy "burmalar". Qo'l bilan g'ijimlab qo'yib yuboriladi — o'zgarmaydi. Mato orqali yorug'lik o'tadi (havo o'tadi). Yorliq yaqindan: **"100% paxta"**. | "Bu — jatka. Mato o'zi burmali qilib to'qilgan, shuning uchun g'ijim ko'rinmaydi. Dazmol kerak emas. Yuz foiz paxta — havo o'tadi, badan nafas oladi." |
 | 5 | 32–42s | **Natija.** Kir mashinasidan chiqadi → silkitiladi → to'g'ridan-to'g'ri karavotga. Karavot chiroyli, yozgi kecha — salqin, odam tinch uxlayapti. Qishki kadr: ko'rpa ostida iliq. | "Yuvdingiz, quritdingiz — darrov to'shaysiz. Yozda salqin, qishda iliq." |
-| 6 | 42–48s | **Ishonch.** Omborda taxlangan qutilar, "2021-yildan beri", "68 900+ mijoz kuzatadi", yetkazib berish mashinasi → Samarqand, Farg'ona, Nukus. | "Dantela Vita — 2021-yildan beri. O'zbekistonning istalgan joyiga yetkazamiz." |
-| 7 | 48–53s | **Yumshoq CTA.** Tayyor karavot, tepadagi raqam kattalashadi. | "Dazmolsiz uyqu kerak bo'lsa — Direct'ga yozing." |
+| 6 | 42–48s | **Ishonch.** Do'kon fasadi (Bog'ishamol 185B), omborda taxlangan qutilar, "2021-yildan beri", "68 900+ mijoz kuzatadi", yetkazib berish mashinasi → Samarqand, Farg'ona, Nukus. | "Dantela Vita — 2021-yildan beri. Yunusoboddagi do'konimizga keling yoki O'zbekistonning istalgan joyiga yetkazamiz." |
+| 7 | 48–53s | **Yumshoq CTA.** Tayyor karavot, tepadagi raqam kattalashadi. | "Dazmolsiz uyqu kerak bo'lsa — ekrandagi raqamga qo'ng'iroq qiling." |
 
 ---
 
@@ -63,13 +63,13 @@ Instagram serverdan login qilinmagan holda ma'lumot bermadi, shuning uchun do'ko
 | 3 | 10–30s | **Quti ochiladi (asosiy qism).** Har bir buyum chiqqanda ekranda raqam: 1 — pokryvalo 260×270, 2 — pled 220×240, 3 — pododeyalnik, 4 — choyshab, 5–8 — 4 ta yostiq jildi… (namunadagi "jarayon" sahnasining o'rniga). | "Bitta qutida — o'nta narsa. Pokryvalo, pled, choyshab, yostiq jildlari. Hammasi bir dizaynda, paxtadan." |
 | 4 | 30–40s | Natija: xona to'liq bezatilgan, kamera atrofida aylanadi. Keyin quti lenta bilan bog'lanadi — sovg'aga tayyor. | "Yotoqxona — tayyor. Sovg'a qilsangiz — qutisi bilan." |
 | 5 | 40–46s | Ishonch: ombordagi quti tog'lari, Turkiya bayrog'i, "2021-yildan beri". | "Turkiyadan. Dantela Vita — 2021-yildan beri." |
-| 6 | 46–50s | CTA. | "To'yga yoki sepga — Direct'ga yozing, tanlab beramiz." |
+| 6 | 46–50s | CTA. | "To'yga yoki sepga — ekrandagi raqamga qo'ng'iroq qiling, tanlab beramiz." |
 
 ---
 
 ## 4. Ssenariy C (qisqa, 15–20s): "95 ming so'mga qishki issiqlik" — flis pled
 Eng ko'p ko'rilgan mahsulot. Tez ritm:
-Sovuq xona, odam qaltiraydi (0–3s) → pled ochiladi, yumshoqligi makroda, qo'l botadi (3–9s) → divanda choy bilan o'ralib o'tirgan oila (9–14s) → "Dantela Vita · Direct" (14–18s).
+Sovuq xona, odam qaltiraydi (0–3s) → pled ochiladi, yumshoqligi makroda, qo'l botadi (3–9s) → divanda choy bilan o'ralib o'tirgan oila (9–14s) → "Dantela Vita · +998 97 700 33 57" (14–18s).
 Ovoz: "Qishda uyda sovqotyapsizmi? Flis pled — yengil, yumshoq, issiq. Butun O'zbekistonga yetkazamiz."
 
 ---
@@ -88,7 +88,19 @@ Ovoz: "Qishda uyda sovqotyapsizmi? Flis pled — yengil, yumshoq, issiq. Butun O
 - **"Muammo" sahnalari:** aktyor bilan suratga olish yoki AI-video.
 - **Til:** ovoz o'zbekcha, subtitr o'zbekcha; caption — o'zbek + rus (auditoriya rus tilida ham o'qiydi).
 
-## 7. Yana kerak bo'ladi
-- Telefon raqami (plashka uchun) va Direct'mi yoki telefonmi — qaysi biri asosiy
+## 7. Kontaktlar (videolar va caption uchun)
+- 📞 **+998 97 700 33 57**
+- 📍 **Toshkent, Yunusobod, Botanika bog'i chorrahasi, Bog'ishamol ko'chasi 185B**
+- 🚚 O'zbekiston bo'ylab yetkazib berish
+- Telegram: @dantelavita_uz · Instagram: @dantelavita.uz
+
+### Tayyor caption (A ssenariy uchun)
+> Dazmolsiz choyshab bo'ladimi? Bo'ladi — jatka 100% paxta 🤍
+> Гладить не нужно — жатка, 100% хлопок.
+> 📞 +998 97 700 33 57
+> 📍 Toshkent, Yunusobod, Botanika bog'i chorrahasi, Bog'ishamol 185B
+> 🚚 Butun O'zbekiston bo'ylab yetkazib beramiz
+
+## 8. Yana kerak bo'ladi
 - Spring Collection jatka va 10 predmetli to'plam hozir bormi (suratga olish uchun)
 - Ovoz: o'zingiz yozasizmi yoki diktor kerakmi
