@@ -1,0 +1,11 @@
+[{"q":{"time":"night","pose":"toss","clock":"03:00","cam":"mid","dolly":"0.18"}},
+ {"q":{"time":"morning","pose":"sit","clock":"07:00","cam":"mid","dolly":"0.22"}},
+ {"q":{"xray":"1","dolly":"0.15"}},
+ {"q":{"time":"day","season":"winter","pose":"sleep","arrows":"cold","clock":"02:00","cam":"wide","dolly":"0.3"}},
+ {"q":{"time":"night","pose":"sleep","stack":"1","cross":"1","clock":"01:00","cam":"mid","dolly":"0.15"}},
+ {"q":{"mode":"pillow","dolly":"0.1"},"tag":"Pat yostiq · olinadigan jild"},
+ {"q":{"mode":"scale","dolly":"0.1"},"tag":"Micra ko'rpa · yengil va issiq"},
+ {"q":{"mode":"fabric","dolly":"0.12"},"tag":"Choyshab · 100% paxta"},
+ {"q":{"time":"morning","season":"winter","pose":"sleep","arrows":"warm","clock":"07:00","cam":"wide","dolly":"0.35"}},
+ {"q":{"mode":"van","dolly":"0.05"},"tag":"2021-yildan beri · butun O'zbekiston"},
+ {"q":{"time":"day","season":"autumn","pose":"sleep","clock":"08:00","cam":"wide","cta":"1","dolly":"0.1"}}]
